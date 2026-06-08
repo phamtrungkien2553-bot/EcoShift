@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoShift - Sustainable Tech Accessories</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#f8fafc;
+}
+
+/* HEADER */
+
+header{
+background:white;
+padding:20px 60px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 2px 15px rgba(0,0,0,.08);
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:32px;
+font-weight:bold;
+color:#16a34a;
+}
+
+nav a{
+margin:0 15px;
+text-decoration:none;
+color:#334155;
+font-weight:600;
+}
+
+nav a:hover{
+color:#16a34a;
+}
+
+.cart-btn{
+background:#16a34a;
+color:white;
+padding:10px 18px;
+border-radius:10px;
+cursor:pointer;
+font-weight:bold;
+}
+
+/* HERO */
+
+.hero{
+height:90vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:linear-gradient(135deg,#dcfce7,#bbf7d0,#ecfccb);
+padding:20px;
+}
+
+.hero h1{
+font-size:60px;
+color:#166534;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:22px;
+max-width:800px;
+color:#334155;
+}
+
+/* PRODUCTS */
+
+.products{
+padding:80px 10%;
+}
+
+.products h2{
+text-align:center;
+font-size:40px;
+margin-bottom:40px;
+color:#166534;
+}
+
+.product-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:30px;
+}
+
+.product{
+background:white;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+transition:.3s;
+}
+
+.product:hover{
+transform:translateY(-8px);
+}
+
+.product img{
+width:100%;
+height:250px;
+object-fit:cover;
+}
+
+.product-content{
+padding:20px;
+}
+
+.product h3{
+margin-bottom:10px;
+}
+
+.price{
+font-size:28px;
+font-weight:bold;
+color:#16a34a;
+margin:15px 0;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+background:#16a34a;
+color:white;
+font-size:16px;
+border-radius:10px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#15803d;
+}
+
+/* ABOUT */
+
+.about{
+padding:80px 10%;
+text-align:center;
+background:white;
+}
+
+.about h2{
+margin-bottom:20px;
+color:#166534;
+}
+
+/* TRADE-IN */
+
+.recycle{
+padding:80px 10%;
+background:#dcfce7;
+text-align:center;
+}
+
+.recycle h2{
+margin-bottom:20px;
+color:#166534;
+}
+
+/* FOOTER */
+
+footer{
+background:#166534;
+color:white;
+padding:40px;
+text-align:center;
+}
+
+/* MODALS */
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.5);
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+.modal-content{
+background:white;
+width:550px;
+max-width:95%;
+padding:30px;
+border-radius:20px;
+position:relative;
+}
+
+.close{
+position:absolute;
+top:15px;
+right:20px;
+font-size:30px;
+cursor:pointer;
+}
+
+.modal-content h2{
+margin-bottom:15px;
+color:#166534;
+}
+
+.modal-content p{
+margin-bottom:15px;
+line-height:1.6;
+}
+
+input{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:1px solid #ccc;
+border-radius:10px;
+}
+
+.hidden{
+display:none;
+}
+
+.cart-item{
+padding:15px 0;
+border-bottom:1px solid #ddd;
+}
+
+.total{
+font-size:24px;
+font-weight:bold;
+color:#16a34a;
+margin-top:20px;
+}
+
+.quantity-box{
+margin:15px 0;
+}
+
+.quantity-box label{
+display:block;
+margin-bottom:5px;
+font-weight:600;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">🌱 EcoShift</div>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#products">Products</a>
+<a href="#about">About Us</a>
+<a href="#recycle">Trade-In Program</a>
+</nav>
+
+<div class="cart-btn" onclick="openCart()">
+🛒 <span id="cartCount">0</span>
+</div>
+
+</header>
+
+<section class="hero" id="home">
+
+<h1>Protect Your Tech,<br>Preserve Your Planet</h1>
+
+<p>
+Sustainable technology accessories designed for a greener future.
+</p>
+
+</section>
+
+<section class="products" id="products">
+
+<h2>Products</h2>
+
+<div class="product-grid">
+
+<div class="product">
+
+<img src="https://m.media-amazon.com/images/I/81a+5RJ6y+L._AC_UF894,1000_QL80_.jpg">
+
+<div class="product-content">
+
+<h3>Eco by GranolaGear</h3>
+
+<div class="price">$33.07</div>
+
+<button onclick="showProduct(
+'Eco by GranolaGear',
+33.07,
+'Eco-Friendly Phone Case for iPhone 15 Pro - Biodegradable, Compostable, Plastic-Free, Made from Plants - Black Stone'
+)">
+View Details
+</button>
+
+</div>
+
+</div>
+
+<div class="product">
+
+<img src="https://i.etsystatic.com/19893040/r/il/52a2cf/7237659854/il_1588xN.7237659854_j1tn.jpg">
+
+<div class="product-content">
+
+<h3>Biodegradable iPhone Case</h3>
+
+<div class="price">$5.66</div>
+
+<button onclick="showProduct(
+'Biodegradable iPhone Case:',
+5.66,
+'Eco-Friendly, Vegan, Compostable, Made from Wheat Straw.'
+)">
+View Details
+</button>
+
+</div>
+
+
+</div>
+
+<div class="product">
+
+<img src="https://i.etsystatic.com/25816403/r/il/e36ea8/7219090889/il_1588xN.7219090889_1fcf.jpg">
+
+<div class="product-content">
+
+<h3>GRUNGE phone case</h3>
+
+<div class="price">$20.33</div>
+
+<button onclick="showProduct(
+'GRUNGE phone case',
+20.33,
+'GRUNGE Biodegradable Eco Friendly Phone Case, Plastic Free Compostable Case, iPhone 15 14 13 12 SE Pro Max Mini, Samsung Galaxy S23 22 21 20'
+)">
+View Details
+</button>
+
+</div>
+
+
+
+</div>
+
+<div class="product">
+
+<img src="https://i.etsystatic.com/43136464/r/il/b1dd73/7029316550/il_1588xN.7029316550_bhl1.jpg">
+
+<div class="product-content">
+
+<h3>Laptop Sleeve Recycled Ocean Bound Plastic</h3>
+
+<div class="price">$29.35</div>
+
+<button onclick="showProduct(
+'Laptop Sleeve Recycled Ocean Bound Plastic',
+29.35,
+'Laptop Sleeve Recycled Ocean Bound Plastic - Eco Friendly Computer Case'
+)">
+View Details
+</button>
+
+</div>
+
+
+
+</div>
+
+<div class="product">
+
+<img src="https://i.etsystatic.com/29804812/r/il/e11988/5784095905/il_1588xN.5784095905_gnws.jpg">
+
+<div class="product-content">
+
+<h3>Eco-Friendly Laptop Sleeve-Functional</h3>
+
+<div class="price">$22.25</div>
+
+<button onclick="showProduct(
+'Eco-Friendly Laptop Sleeve-Functional',
+22.25,
+'Eco-Friendly Laptop Sleeve-Functional, Stylish, Size Customisable- 13 Inches- Assortment of colors'
+)">
+View Details
+</button>
+
+</div>
+
+
+
+
+
+
+</div>
+
+<div class="product">
+
+<img src="https://i.etsystatic.com/40831609/r/il/ecd990/7899895197/il_1588xN.7899895197_k9t4.jpg">
+
+<div class="product-content">
+
+<h3>Block Printed Quilted Cotton Laptop Sleeve</h3>
+
+<div class="price">$26.73</div>
+
+<button onclick="showProduct(
+'Block Printed Quilted Cotton Laptop Sleeve ',
+26.73,
+'Block Printed Quilted Cotton Laptop Sleeve | Padded MacBook Case 13 14 15 Inch | Zipper Closure | Handmade Laptop Cover Gift'
+)">
+View Details
+</button>
+
+</div>
+
+
+
+
+
+
+</div>
+
+<div class="product">
+
+<img src="https://i.etsystatic.com/64305790/r/il/41e1a4/8010793732/il_1588xN.8010793732_a3ab.jpg">
+
+<div class="product-content">
+
+<h3>Personalised Solar Powerbank BRUNA</h3>
+
+<div class="price">$46.99</div>
+
+<button onclick="showProduct(
+'Personalised Solar Powerbank BRUNA',
+46.99,
+'Personalised Solar Powerbank BRUNA – Custom Engraved 8000mAh Portable Charger, Eco-Friendly Gift'
+)">
+View Details
+</button>
+
+</div>
+
+
+
+
+
+</div>
+
+<div class="product">
+
+<img src="https://i.etsystatic.com/65443501/r/il/52b053/7963005747/il_1588xN.7963005747_h3os.jpg">
+
+<div class="product-content">
+
+<h3>Solar Power Bank 30000mAh</h3>
+<h6 style = "color: white;" >sd</h6>
+
+<div class="price">$62.87</div>
+
+<button onclick="showProduct(
+'Solar Power Bank 30000mAh',
+62.87,
+'Solar Power Bank 30000mAh | Bamboo Wood Grain Charging Station, Fast Charging PD (Camping Gear)'
+)">
+View Details
+</button>
+
+</div>
+
+
+</div>
+
+<div class="product">
+
+<img src="https://sourcing-media.hktdc.com/product-original//d221d1081d3a4627886910e0dba75ab3.webp?background=white&width=450&height=450&mode=cover&background=white">
+
+<div class="product-content">
+    
+<h3>XD Xclusive Solar Power Bank</h3>
+<h6 style = "color: white;" >sd</h6>
+<div class="price">$29.99</div>
+
+<button onclick="showProduct(
+'XD Xclusive Solar Power Bank',
+29.99,
+'XD Xclusive Skywave RCS rplastic recycled material solar powerbank 5000 mAh 10W wireless - Item no. P322.361'
+)">
+View Details
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="about" id="about">
+
+<h2>About EcoShift</h2>
+
+<p>
+EcoShift is a sustainable technology accessories brand committed to reducing plastic waste and promoting environmentally responsible consumption through innovative eco-friendly products.
+</p>
+
+</section>
+
+<section class="recycle" id="recycle">
+
+<h2>♻️ Trade-In Program</h2>
+
+<p>
+Return your used EcoShift products and receive a 20% discount coupon for your next purchase.
+</p>
+
+</section>
+
+<footer>
+
+<h3>EcoShift</h3>
+
+<p>Email: support@ecoshift.com</p>
+
+<p>Phone: +84 123 456 789</p>
+
+<p>© 2026 EcoShift. All Rights Reserved.</p>
+
+</footer>
+
+<!-- PRODUCT MODAL -->
+
+<div class="modal" id="productModal">
+
+<div class="modal-content">
+
+<span class="close" onclick="closeProduct()">&times;</span>
+
+<h2 id="productTitle"></h2>
+
+<p id="productDescription"></p>
+
+<p id="productPrice"></p>
+
+
+
+<button onclick="showOrderForm()">
+Buy Now
+</button>
+
+
+
+<div id="orderForm" class="hidden">
+
+<div class="quantity-box">
+
+<label>Quantity</label>
+
+<input type="number" id="quantity" min="1" value="1">
+
+</div>
+
+<input type="text" id="name" placeholder="Full Name">
+
+<input type="text" id="phone" placeholder="Phone Number">
+
+<input type="text" id="address" placeholder="Shipping Address">
+
+<br><br>
+
+<button onclick="addToCart()">
+Add To Cart
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CART MODAL -->
+
+<div class="modal" id="cartModal">
+
+<div class="modal-content">
+
+<span class="close" onclick="closeCart()">&times;</span>
+
+<h2>🛒 Shopping Cart</h2>
+
+<div id="cartItems"></div>
+
+<div id="cartTotal" class="total">
+Total: $0.00
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let cart = [];
+let currentProduct = "";
+let currentPrice = 0;
+
+function showProduct(title,price,description){
+
+currentProduct = title;
+currentPrice = price;
+
+document.getElementById("productTitle").innerText = title;
+document.getElementById("productDescription").innerText = description;
+document.getElementById("productPrice").innerHTML =
+"<strong>Price: $" + price.toFixed(2) + "</strong>";
+
+document.getElementById("orderForm").classList.add("hidden");
+document.getElementById("productModal").style.display="flex";
+
+}
+
+function closeProduct(){
+document.getElementById("productModal").style.display="none";
+}
+
+function showOrderForm(){
+document.getElementById("orderForm").classList.remove("hidden");
+}
+
+function addToCart(){
+
+let name=document.getElementById("name").value;
+let phone=document.getElementById("phone").value;
+let address=document.getElementById("address").value;
+let quantity=parseInt(document.getElementById("quantity").value);
+
+if(name==="" || phone==="" || address===""){
+alert("Please fill in all required information.");
+return;
+}
+
+cart.push({
+product:currentProduct,
+price:currentPrice,
+quantity:quantity,
+customer:name,
+phone:phone,
+address:address
+});
+
+document.getElementById("cartCount").innerText=cart.length;
+
+alert("Product successfully added to cart!");
+
+closeProduct();
+
+}
+
+function openCart(){
+
+let html="";
+let total=0;
+
+cart.forEach(item=>{
+
+let subtotal=item.price*item.quantity;
+total+=subtotal;
+
+html+=`
+<div class="cart-item">
+<h3>${item.product}</h3>
+<p>Quantity: ${item.quantity}</p>
+<p>Customer: ${item.customer}</p>
+<p>Phone: ${item.phone}</p>
+<p>Address: ${item.address}</p>
+<p><strong>$${subtotal.toFixed(2)}</strong></p>
+</div>
+`;
+
+});
+
+if(cart.length===0){
+html="<p>Your shopping cart is empty.</p>";
+}
+
+document.getElementById("cartItems").innerHTML=html;
+document.getElementById("cartTotal").innerHTML=
+"Total: $" + total.toFixed(2);
+
+document.getElementById("cartModal").style.display="flex";
+}
+
+function closeCart(){
+document.getElementById("cartModal").style.display="none";
+}
+
+window.onclick=function(event){
+
+if(event.target===document.getElementById("productModal")){
+closeProduct();
+}
+
+if(event.target===document.getElementById("cartModal")){
+closeCart();
+}
+
+}
+
+</script>
+
+</body>
+</html>
